@@ -3,7 +3,7 @@
 The Elpan provisioning module for WHMCS: `modules/servers/elpan/`, PHP
 functions WHMCS calls (`elpan_CreateAccount` …) and a small client of the
 server API (`/api/v1`). README.md is its documentation and must stay true;
-the server's side is elpan-docs-admin `docs/integrations/billing-systems.md`,
+the server's side is elpan-docs-fleet `src/content/docs/billing-systems.md`,
 and the two must agree. The work that brought it here is elpan-issues
 `plans/whmcs-module.md`.
 

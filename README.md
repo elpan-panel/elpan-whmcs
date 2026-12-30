@@ -11,8 +11,8 @@ its allowance and its first staff user ([Reseller products](#reseller-products))
 (`/api/v1`) with a server API key; nothing is installed on the Elpan
 server.
 
-The server's side is the admin documentation's
-[Billing systems](https://elpan.io/docs/admin/integrations/billing-systems)
+The server's side is the fleet manager documentation's
+[Billing systems](https://elpan.io/docs/fleet/billing-systems)
 page: the admin user and the key the module needs, and the API operations
 it calls.
 
