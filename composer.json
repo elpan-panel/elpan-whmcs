@@ -1,0 +1,20 @@
+{
+    "name": "elpan-panel/elpan-whmcs",
+    "description": "The Elpan provisioning module for WHMCS",
+    "type": "project",
+    "license": "Apache-2.0",
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.4"
+    },
+    "autoload-dev": {
+        "classmap": ["modules/servers/elpan/lib/"]
+    },
+    "config": {
+        "platform-check": false,
+        "sort-packages": true
+    }
+}

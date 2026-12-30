@@ -1,0 +1,33 @@
+{
+    "schema": "1.0",
+    "type": "whmcs-servers",
+    "name": "elpan",
+    "license": "Apache-2.0",
+    "category": "provisioning",
+    "description": {
+        "name": "Elpan",
+        "tagline": "Create, change, suspend and terminate Elpan hosting accounts and providers (resellers).",
+        "long": "Provisions Elpan accounts over the server's API: the product's limits, the order's domain, the account's password, suspension and termination, single sign-on and daily storage usage; and resellers, with their allowance and first staff user.",
+        "features": [
+            "Account limits from the product's settings",
+            "The order's domain with mail, sign-in and the website",
+            "Suspend, unsuspend, terminate and restore",
+            "Single sign-on for administrators",
+            "Server Sync and daily usage update",
+            "Reseller products: the allowance, suspension and single sign-on into the provider panel"
+        ]
+    },
+    "logo": {
+        "filename": "logo.png"
+    },
+    "support": {
+        "homepage": "https:\/\/elpan.io\/",
+        "docs_url": "https:\/\/elpan.io\/docs\/admin\/integrations\/billing-systems"
+    },
+    "authors": [
+        {
+            "name": "Elpan",
+            "homepage": "https:\/\/elpan.io\/"
+        }
+    ]
+}

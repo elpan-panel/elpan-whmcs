@@ -1,0 +1,9 @@
+# The module runs on the PHP of the WHMCS it is installed in: 8.1 is the
+# oldest it supports, so nothing newer than 8.1 is allowed in modules/.
+parameters:
+    level: max
+    phpVersion: 80100
+    paths:
+        - modules/
+    scanFiles:
+        - tests/stubs/whmcs.php
