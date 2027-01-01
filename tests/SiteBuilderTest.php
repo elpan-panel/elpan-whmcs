@@ -249,6 +249,10 @@ final class SiteBuilderTest extends TestCase
     {
         // A sliding window: no prefix.
         self::assertSame('6000000/P7D', Tokens::inNotation('6 MTOK/P7D'));
+        self::assertSame(
+            'anchored:4000000/P1W/monday 06:00 (Asia/Jakarta),sliding:1500000/PT5H',
+            Tokens::inNotation('anchored:4M/P1W/monday 06:00 (Asia/Jakarta),sliding:1.5M/PT5H'),
+        );
         // A token bucket: the refill and the burst, not the interval.
         self::assertSame('250000/PT1H/1500000', Tokens::inNotation('250k/PT1H/1.5M'));
         // A compound of the three.

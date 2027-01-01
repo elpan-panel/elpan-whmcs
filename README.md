@@ -125,7 +125,7 @@ reads as) or a **Reseller** ([Reseller products](#reseller-products)).
 | CPU quota | Percent of one core: `100` is one core. |
 | I/O weight | Share of disk I/O, 10 to 1000. |
 | Persistent services | The account's services keep running without a session. |
-| AI budget | The AI cost budget in RateLimiter notation, in [tokens](#tokens) (`fixed:5M/PT6H` is 5 MTOK, $5, in 6 hours); `default` for the server's; `none` for no AI. |
+| AI budget | The AI cost budget in rate limit notation, in [tokens](#tokens) (`fixed:5M/PT6H` is 5 MTOK, $5, in 6 hours); `default` for the server's; `none` for no AI. |
 | Domain limit | Domains the holder may have for them to add one more; `0` for none, which also keeps them from removing one; `unlimited`. |
 | Mailing list limit | Mailing lists; `0` for none; `unlimited`. |
 | Webhook endpoint limit | Webhook endpoints; `0` turns webhooks off; `unlimited`. |
@@ -135,7 +135,7 @@ reads as) or a **Reseller** ([Reseller products](#reseller-products)).
 | Product type | **Account** (the default) or **Reseller**. |
 | Reseller: … | A Reseller product's pools and switches, below; an Account product ignores them. |
 | Plan | A hosting plan on the server, by name (`elpanctl plan list`; with a provider's key, one of the reseller's plans or one the server offers it). The account takes every limit of the plan and follows it when the plan changes; the limits above are then not sent. Blank: the limits above. A Reseller product ignores it. |
-| AI Site Builder allowance | AI Site Builder's subscription in RateLimiter notation, amounts in [tokens](#tokens): `fixed:4M/P30D` (4 MTOK in 30 days), `4M/P30D` (in any 30 days), `200k/PT1H/4M` (4 MTOK saved up, 200 kTOK more each hour); `none` for no allowance. [AI Site Builder](#ai-site-builder). |
+| AI Site Builder allowance | AI Site Builder's subscription in rate limit notation, amounts in [tokens](#tokens): `fixed:4M/P30D` (4 MTOK in 30 days from the first use), `anchored:4M/P1M` (each calendar month), `4M/P30D` (in any 30 days), `200k/PT1H/4M` (4 MTOK saved up, 200 kTOK more each hour); `none` for no allowance. [AI Site Builder](#ai-site-builder). |
 | AI Site Builder starting credits (tokens) | Credits the account is given once, in [tokens](#tokens), such as `3M`; `0` for none. |
 | AI Site Builder top-up validity | Days a [top-up](#ai-site-builder-top-ups)'s credits stay valid, `90` by default; blank: they never expire. |
 
@@ -178,7 +178,7 @@ option `appServerLimit` (a whole number, `0` for none, `unlimited`). With
 minutes without a request, 1 to 1440, 10 by default.
 
 A product without a plan gives a bandwidth limit in the same way:
-`bandwidthLimit`, in bytes in RateLimiter notation (`fixed:100G/P1M` is 100 GB
+`bandwidthLimit`, in bytes in rate limit notation (`anchored:100G/P1M` is 100 GB
 each calendar month, UTC, `100G/P1M` 100 GB in any month; `unlimited` for
 none), and `bandwidthAction`, what happens when it is used up: `websites`
 (the account's websites stop until there is more) or `notify` (the account is
@@ -237,7 +237,7 @@ server does not have is refused, and nothing is created.
 | An AI Site Builder top-up addon becomes active | Gives the account the addon's tokens as credits, once ([AI Site Builder top-ups](#ai-site-builder-top-ups)). |
 | Grant AI Site Builder top-ups (admin button) | Gives the tokens of each of the service's active top-up addons that has not had them: after a failure, or for one added by hand. |
 | Server Sync (Utilities › Server Sync) | Lists the server's accounts that are not being deleted, by username, with their first domain and shared address, to import into WHMCS. |
-| Usage update (daily cron) | Records each account's storage use and limit, and its bandwidth of the calendar month (UTC), so WHMCS's usage figures and its overage billing work. The bandwidth is incoming and outgoing together, or one of them, as the server is set (`elpanctl server edit --bandwidth-direction`, or the admin app's Bandwidth page). The bandwidth limit is recorded beside it when it is one of a month (`fixed:100G/P1M`, or `100G/P1M`), and 0, no limit, otherwise; what is billed over it is the product's overage settings in WHMCS. |
+| Usage update (daily cron) | Records each account's storage use and limit, and its bandwidth of the calendar month (UTC), so WHMCS's usage figures and its overage billing work. The bandwidth is incoming and outgoing together, or one of them, as the server is set (`elpanctl server edit --bandwidth-direction`, or the admin app's Bandwidth page). The bandwidth limit is recorded beside it when it is one of a month, whichever day it starts on (`anchored:100G/P1M`, `anchored:100G/P1M/15th (Asia/Jakarta)`, `100G/P1M`), and 0, no limit, otherwise; what is billed over it is the product's overage settings in WHMCS. |
 
 ### The username
 
@@ -399,7 +399,7 @@ AI Site Builder from an allowance, credits, or both; with neither it has
 none (its menu entry stays and says so).
 
 - **The allowance** is the subscription: one or more windows or token
-  buckets, in the RateLimiter notation the AI budget uses, with amounts
+  buckets, in the rate limit notation the AI budget uses, with amounts
   in tokens. `fixed:1.5M/PT5H,fixed:6M/P7D`
   (`fixed:1500000/PT5H,fixed:6000000/P7D`) is 1.5 MTOK in five hours and
   6 MTOK in seven days: a fixed window opens at the first use and is whole

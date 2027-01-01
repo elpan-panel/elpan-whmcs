@@ -282,7 +282,7 @@ final class ProductSettings
             'FriendlyName' => 'AI Site Builder allowance',
             'Type' => 'text',
             'Size' => '40',
-            'Description' => 'In tokens, RateLimiter notation: fixed:4M/P30D is 4 MTOK in 30 days (4000000 as well), 4M/P30D 4 MTOK in any 30 days, 200k/PT1H/4M 4 MTOK saved up and 200 kTOK more each hour; "none" for no allowance; blank leaves it to the server. Reseller: the most for one account ("unlimited": no ceiling)',
+            'Description' => 'In tokens, rate limit notation: fixed:4M/P30D is 4 MTOK in 30 days from the first use (4000000 as well), anchored:4M/P1M 4 MTOK each calendar month, 4M/P30D 4 MTOK in any 30 days, 200k/PT1H/4M 4 MTOK saved up and 200 kTOK more each hour; "none" for no allowance; blank leaves it to the server. Reseller: the most for one account ("unlimited": no ceiling)',
             'Default' => '',
         ]],
         'builderStartingCreditTokens' => [self::TOKENS, [
@@ -746,8 +746,8 @@ final class ProductSettings
             return '';
         }
 
-        if (preg_match('~^[^/\s]+/P[^/\s]+(/[^/\s]+)?$~D', $value) !== 1) {
-            throw new SettingError(\sprintf('%s is "%s": give an amount and a period, such as fixed:100G/P1M (100 GB each calendar month), "unlimited", or leave it blank for the server\'s default.', $name, $value));
+        if (preg_match('~^[^/\s]+/P[^/\s]+([/\s].*)?$~D', $value) !== 1) {
+            throw new SettingError(\sprintf('%s is "%s": give an amount and a period, such as anchored:100G/P1M (100 GB each calendar month), "unlimited", or leave it blank for the server\'s default.', $name, $value));
         }
 
         return $value;

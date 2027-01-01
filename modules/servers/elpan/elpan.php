@@ -741,7 +741,8 @@ function elpan_bandwidthLimit(mixed $figures, string $key): array
     $monthly = [];
 
     foreach (explode(',', elpan_string($figures[$key])) as $part) {
-        if (preg_match('~^(?:fixed:)?(\d+(?:\.\d+)?)([KMGT]i?)?/P1M$~D', trim($part), $m) !== 1) {
+        // A month whichever day it starts on: `anchored:100G/P1M/15th (Asia/Jakarta)`.
+        if (preg_match('~^(?:(?:(?:fixed|sliding):)?(?=[^/]+/P1M$)|anchored:)(\d+(?:\.\d+)?)([KMGT]i?)?/P1M(?:[/\s].*)?$~D', trim($part), $m) !== 1) {
             continue;
         }
 

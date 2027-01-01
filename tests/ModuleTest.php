@@ -358,22 +358,26 @@ final class ModuleTest extends TestCase
 
         self::assertSame('success', elpan_ChangePackage(self::params([
             'username' => 'shop',
-            'customfields' => ['override_bandwidthLimit' => 'fixed:100G/P1M'],
-            'configoptions' => ['bandwidthLimit' => 'fixed:10G/P1M', 'bandwidthAction' => 'Notify'],
+            'customfields' => ['override_bandwidthLimit' => 'anchored:100G/P1M'],
+            'configoptions' => ['bandwidthLimit' => 'anchored:10G/P1M', 'bandwidthAction' => 'Notify'],
         ])));
-        self::assertSame('fixed:100G/P1M', FakeApi::body(0)['bandwidthLimit']);
+        self::assertSame('anchored:100G/P1M', FakeApi::body(0)['bandwidthLimit']);
         self::assertSame('notify', FakeApi::body(0)['bandwidthAction']);
 
         self::assertSame('success', elpan_ChangePackage(self::params(['username' => 'shop', 'customfields' => ['override_bandwidthLimit' => 'unlimited']])));
         self::assertSame('', FakeApi::body(1)['bandwidthLimit']);
         self::assertArrayNotHasKey('bandwidthAction', FakeApi::body(1));
 
+        $anchored = 'anchored:100G/P1M/15th 06:00 (Asia/Jakarta)';
+        self::assertSame('success', elpan_ChangePackage(self::params(['username' => 'shop', 'customfields' => ['override_bandwidthLimit' => $anchored]])));
+        self::assertSame($anchored, FakeApi::body(2)['bandwidthLimit']);
+
         foreach ([['override_bandwidthLimit' => '100G'], ['override_bandwidthAction' => 'stop']] as $fields) {
             $result = elpan_ChangePackage(self::params(['username' => 'shop', 'customfields' => $fields]));
             self::assertStringContainsString(substr((string) key($fields), 9), $result);
         }
 
-        self::assertCount(2, FakeApi::requests());
+        self::assertCount(3, FakeApi::requests());
     }
 
     #[DataProvider('bandwidthLimits')]
@@ -394,13 +398,19 @@ final class ModuleTest extends TestCase
     public static function bandwidthLimits(): iterable
     {
         yield 'none' => [null, 0];
-        yield 'a calendar month, in GB' => ['fixed:100G/P1M', 95367];
+        yield 'a calendar month, in GB' => ['anchored:100G/P1M', 95367];
         yield 'any month, in GiB' => ['100Gi/P1M', 102400];
-        yield 'a fraction' => ['fixed:1.5Gi/P1M', 1536];
+        yield 'a fraction' => ['anchored:1.5Gi/P1M', 1536];
         yield 'bytes' => ['fixed:10485760/P1M', 10];
-        yield 'the least of its monthly parts' => ['fixed:1Gi/P1D,fixed:20Gi/P1M,10Gi/P1M', 10240];
-        yield 'a day is no month' => ['fixed:1Gi/P1D', 0];
+        yield 'the least of its monthly parts' => ['anchored:1Gi/P1D,anchored:20Gi/P1M,10Gi/P1M', 10240];
+        yield 'a day is no month' => ['anchored:1Gi/P1D', 0];
         yield 'nor is a bucket' => ['1G/P1M/30G', 0];
+        yield 'nor is a named bucket' => ['bucket:1G/P1M/30G', 0];
+        yield 'any month, named' => ['sliding:100Gi/P1M', 102400];
+        yield 'a month from the 15th' => ['anchored:100Gi/P1M/15th', 102400];
+        yield 'a month in a time zone' => ['anchored:100Gi/P1M (Asia/Jakarta)', 102400];
+        yield 'a month from the 15th, in a time zone' => ['anchored:100Gi/P1M/15th 06:00 (Asia/Jakarta)', 102400];
+        yield 'three months are no month' => ['anchored:1Gi/P3M', 0];
     }
 
     public function testCreateOnAPlanSendsThePlanAndNoLimits(): void
